@@ -218,7 +218,7 @@ footer{
 <div class="card" data-name="learning quiz">
 <h3>Learning & Quiz</h3>
 <p>Test your knowledge and keep learning.</p>
-<button onclick="showInfo('Learning & Quiz','Keep learning every day. Ask questions and challenge your knowledge.')">Explore</button>
+<button onclick="startQuiz()">Start Quiz</button>
 </div>
 
 </div>
@@ -249,10 +249,80 @@ Made to encourage knowledge, kindness and equality.
 
 <script>
 function showInfo(title,text){
- document.getElementById('modalTitle').textContent=title;
- document.getElementById('modalText').textContent=text;
- document.getElementById('modal').style.display='flex';
+ const topics = {
+  "Quran & Knowledge": "Explore the Quran, its teachings, wisdom and historical context. Learn about knowledge, compassion, justice, patience and respect. Study different interpretations thoughtfully and approach religious knowledge with curiosity and respect.",
+  "Science & Research": "Discover the wonders of science, nature, space, technology and the human body. Learn how scientific research works, how discoveries are made and why evidence, observation and experiments matter.",
+  "Myth vs Reality": "Learn to question common myths and examine claims using reliable evidence. Develop critical thinking, identify misinformation and understand the difference between facts, opinions and assumptions.",
+  "Humanity & Kindness": "Discover how kindness, empathy, compassion and respect can improve lives. Explore simple ways to help others, support communities and create a more peaceful and caring world.",
+  "Social Awareness": "Understand important social issues such as education, poverty, equality, environmental protection and public health. Learn how awareness and responsible action can create positive change.",
+  "Human Rights": "Learn about dignity, freedom, equality and the basic rights that belong to every human being. Explore fairness, justice, inclusion and respect for people from all backgrounds.",
+  "Stop Bullying": "Understand bullying, its effects and how to prevent it. Learn how to support people who are bullied, speak up safely and create respectful environments at school, online and in communities.",
+  "Learning & Quiz": "Test your knowledge with educational questions about science, history, humanity, society and general knowledge. Keep learning, check your answers and improve your understanding."
+ };
+
+ document.getElementById('modalTitle').textContent = title;
+ document.getElementById('modalText').textContent = topics[title] || text || "Explore this topic and continue learning.";
+ document.getElementById('modalText').style.whiteSpace = 'pre-line';
+ document.getElementById('modal').style.display = 'flex';
 }
+
+const quizQuestions = [
+ {q:"Which planet is known as the Red Planet?",o:["Earth","Mars","Venus","Jupiter"],a:1},
+ {q:"What gas do plants absorb from the atmosphere?",o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],a:2},
+ {q:"How many continents are there on Earth?",o:["Five","Six","Seven","Eight"],a:2},
+ {q:"Which organ pumps blood around the human body?",o:["Brain","Heart","Lungs","Kidneys"],a:1},
+ {q:"What is the largest ocean on Earth?",o:["Atlantic","Indian","Arctic","Pacific"],a:3}
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function startQuiz(){
+ quizIndex = 0;
+ quizScore = 0;
+ renderQuestion();
+ document.getElementById('modalTitle').textContent = "HUMANITY QUIZ";
+ document.getElementById('modal').style.display = 'flex';
+}
+
+function renderQuestion(){
+ quizAnswered = false;
+ const q = quizQuestions[quizIndex];
+ let content = '<p>Question '+(quizIndex+1)+' of '+quizQuestions.length+'</p>';
+ content += '<h3>'+q.q+'</h3>';
+ q.o.forEach((option,i)=>{
+  content += '<button style="display:block;width:100%;margin:10px 0" onclick="answerQuiz('+i+')">'+option+'</button>';
+ });
+ content += '<p id="quizFeedback"></p>';
+ content += '<button id="quizNext" style="display:none" onclick="nextQuiz()">Next</button>';
+ document.getElementById('modalText').innerHTML = content;
+}
+
+function answerQuiz(selected){
+ if(quizAnswered) return;
+ quizAnswered = true;
+ const q = quizQuestions[quizIndex];
+ const feedback = document.getElementById('quizFeedback');
+ if(selected === q.a){
+  quizScore++;
+  feedback.textContent = "Correct! Well done.";
+ } else {
+  feedback.textContent = "Not quite. Correct answer: "+q.o[q.a];
+ }
+ document.getElementById('quizNext').style.display = 'block';
+}
+
+function nextQuiz(){
+ quizIndex++;
+ if(quizIndex < quizQuestions.length){
+  renderQuestion();
+ } else {
+  document.getElementById('modalText').innerHTML =
+   '<h3>Quiz Completed!</h3><p>Your score: '+quizScore+' out of '+quizQuestions.length+'</p><p>Keep learning and growing with HUMANITY!</p><button onclick="startQuiz()">Try Again</button>';
+ }
+}
+
 function closeInfo(){
  document.getElementById('modal').style.display='none';
 }
@@ -269,10 +339,10 @@ document.getElementById('modal').addEventListener('click',function(e){
 <footer class="social-footer">
   <p>CONNECT WITH ME</p>
   <div class="social-links">
-    <a href="https://www.facebook.com/share/1FjirjuGqy/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+    <a href="https://www.facebook.com/share/1ETETsRRTE/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
       <svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4z"/></svg>
     </a>
-    <a href="https://www.instagram.com/laila_m_qandil?jplx=eW5jYjdqcHh6ZDJr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+    <a href="https://www.instagram.com/sinu.web?cnvx=MWF6dDhpYm5rN2Rkeg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
     </a>
   </div>
