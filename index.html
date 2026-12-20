@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>Laila Mohamed</title>
+<meta name="description" content="Laila Mohamed — explore knowledge, science, kindness, human rights and humanity.">
+<meta name="google-site-verification" content="LuXdEM9iX0jJVCrOQaBrpstFT2lo03McxIdTzTSwKnc" />
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101010;
+ color:#f6f0e4;
+ font-family:Georgia,serif;
+}
+header{
+ background:#090909;
+ padding:20px;
+ border-bottom:1px solid #c5a34a;
+ text-align:center;
+}
+.logo{
+ width:115px;
+ height:115px;
+ object-fit:contain;
+ display:block;
+ margin:0 auto 12px;
+}
+header h2{
+ color:#e5c46b;
+ letter-spacing:4px;
+ margin:0;
+}
+header p{color:#c5a34a;margin:6px}
+.hero{
+ text-align:center;
+ padding:65px 15px 45px;
+ background:radial-gradient(#403018,#101010 70%);
+}
+.stars{
+ color:#f5d982;
+ letter-spacing:12px;
+ font-size:22px;
+}
+.hero h1{
+ color:#e5c46b;
+ font-size:42px;
+ letter-spacing:5px;
+ margin:20px 0 8px;
+}
+.hero h3{
+ color:#c5a34a;
+ letter-spacing:3px;
+ font-weight:normal;
+}
+.hero p{
+ max-width:650px;
+ margin:20px auto;
+ line-height:1.8;
+ color:#e4dccb;
+}
+button{
+ background:#c5a34a;
+ color:#101010;
+ border:0;
+ padding:12px 22px;
+ border-radius:25px;
+ font-weight:bold;
+ cursor:pointer;
+}
+section{
+ max-width:1000px;
+ margin:auto;
+ padding:45px 18px;
+}
+h2.section-title{
+ text-align:center;
+ color:#e5c46b;
+ letter-spacing:3px;
+}
+.search{
+ display:block;
+ width:100%;
+ max-width:600px;
+ margin:25px auto;
+ padding:14px;
+ border:1px solid #c5a34a;
+ border-radius:8px;
+ background:#191919;
+ color:white;
+ font-size:16px;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card{
+ background:#191919;
+ border:1px solid #59451e;
+ border-radius:12px;
+ padding:25px 18px;
+ text-align:center;
+ transition:.2s;
+}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#e5c46b;
+}
+.card h3{color:#e5c46b}
+.card p{color:#d4cbb9;line-height:1.6}
+.about{
+ text-align:center;
+ line-height:1.9;
+ color:#ddd2bd;
+}
+footer{
+ text-align:center;
+ padding:28px 15px;
+ border-top:1px solid #59451e;
+ color:#c5a34a;
+ line-height:1.8;
+}
+.modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000d;
+ z-index:5;
+ padding:20px;
+ align-items:center;
+ justify-content:center;
+}
+.modal-content{
+ background:#191919;
+ border:1px solid #c5a34a;
+ border-radius:12px;
+ padding:25px;
+ max-width:500px;
+ width:100%;
+}
+.modal-content h2{color:#e5c46b}
+.close{
+ float:right;
+ color:#e5c46b;
+ cursor:pointer;
+ font-size:24px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<img class="logo" src="humanity-logo.png" alt="HUMANITY Logo">
+<h2>HUMANITY</h2>
+<p>CREATION OF GOD</p>
+</header>
+
+<div class="hero">
+<div class="stars">✧ ✦ ✧ ✦ ✧</div>
+<h1>HUMANITY</h1>
+<h3>CREATION OF GOD</h3>
+<p>KNOWLEDGE • KINDNESS • EQUALITY</p>
+<p>A place to learn, think, question and grow. Explore knowledge, understand different perspectives, and help build a kinder and more respectful world.</p>
+<button onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth'})">Explore Topics</button>
+</div>
+
+<section id="topics">
+<h2 class="section-title">EXPLORE KNOWLEDGE</h2>
+<input class="search" id="search" type="text" placeholder="Search topics...">
+<div class="cards" id="cards">
+
+<div class="card" data-name="quran knowledge">
+<h3>Quran & Knowledge</h3>
+<p>Explore teachings, knowledge and understanding.</p>
+<button onclick="showInfo('Quran & Knowledge','Explore knowledge and teachings with respect, curiosity and understanding.')">Explore</button>
+</div>
+
+<div class="card" data-name="science research">
+<h3>Science & Research</h3>
+<p>Discover science, discoveries and the wonders of nature.</p>
+<button onclick="showInfo('Science & Research','Learn about scientific discoveries, research and the world around us.')">Explore</button>
+</div>
+
+<div class="card" data-name="myth reality">
+<h3>Myth vs Reality</h3>
+<p>Think critically and understand facts.</p>
+<button onclick="showInfo('Myth vs Reality','Question claims, check evidence and separate facts from myths.')">Explore</button>
+</div>
+
+<div class="card" data-name="humanity kindness">
+<h3>Humanity & Kindness</h3>
+<p>Promote kindness, compassion and respect.</p>
+<button onclick="showInfo('Humanity & Kindness','Small acts of kindness can make the world better for everyone.')">Explore</button>
+</div>
+
+<div class="card" data-name="social awareness">
+<h3>Social Awareness</h3>
+<p>Understand society and important social issues.</p>
+<button onclick="showInfo('Social Awareness','Learn about society, responsibility and positive change.')">Explore</button>
+</div>
+
+<div class="card" data-name="human rights">
+<h3>Human Rights</h3>
+<p>Learn about dignity, freedom and equality.</p>
+<button onclick="showInfo('Human Rights','Every human deserves dignity, respect, freedom and equal rights.')">Explore</button>
+</div>
+
+<div class="card" data-name="stop bullying">
+<h3>Stop Bullying</h3>
+<p>Stand against bullying and support one another.</p>
+<button onclick="showInfo('Stop Bullying','Choose kindness. Stand with people who face bullying and never encourage harm.')">Explore</button>
+</div>
+
+<div class="card" data-name="learning quiz">
+<h3>Learning & Quiz</h3>
+<p>Test your knowledge and keep learning.</p>
+<button onclick="showInfo('Learning & Quiz','Keep learning every day. Ask questions and challenge your knowledge.')">Explore</button>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2 class="section-title">ABOUT HUMANITY</h2>
+<div class="about">
+<h3>Humanity Comes First</h3>
+<p>HUMANITY is a place created to encourage knowledge, kindness, equality and understanding. Our aim is to help people learn, think freely, respect one another and make positive contributions to the world.</p>
+</div>
+</section>
+
+<footer>
+<strong>HUMANITY — Creation of God ✦</strong>
+<br>
+Made to encourage knowledge, kindness and equality.
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeInfo()">×</span>
+<h2 id="modalTitle"></h2>
+<p id="modalText"></p>
+<button onclick="closeInfo()">Close</button>
+</div>
+</div>
+
+<script>
+function showInfo(title,text){
+ document.getElementById('modalTitle').textContent=title;
+ document.getElementById('modalText').textContent=text;
+ document.getElementById('modal').style.display='flex';
+}
+function closeInfo(){
+ document.getElementById('modal').style.display='none';
+}
+document.getElementById('search').addEventListener('input',function(){
+ let value=this.value.toLowerCase();
+ document.querySelectorAll('.card').forEach(function(card){
+  card.style.display=card.dataset.name.includes(value)?'block':'none';
+ });
+});
+document.getElementById('modal').addEventListener('click',function(e){
+ if(e.target===this) closeInfo();
+});
+</script>
+<footer class="social-footer">
+  <p>CONNECT WITH ME</p>
+  <div class="social-links">
+    <a href="https://www.facebook.com/share/1FjirjuGqy/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/laila_m_qandil?jplx=eW5jYjdqcHh6ZDJr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
+    </a>
+  </div>
+  <small>Follow for updates &amp; inspiration</small>
+</footer>
+<style>
+.social-footer{background:#090909;border-top:1px solid #c5a34a;text-align:center;padding:28px 16px 32px;margin-top:40px}
+.social-footer p{color:#e5c46b;letter-spacing:3px;font-size:13px;margin:0 0 18px}
+.social-links{display:flex;justify-content:center;gap:22px}
+.social-links a{width:54px;height:54px;border:1px solid #c5a34a;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#e5c46b;box-shadow:0 0 14px rgba(197,163,74,.14)}
+.social-links svg{width:25px;height:25px;fill:currentColor}
+.social-footer small{display:block;color:#b9a77d;margin-top:16px;letter-spacing:1px}
+/* PREMIUM LUXURY DESIGN */
+body{
+ background:radial-gradient(ellipse at top,#241b0d 0%,#101010 55%,#080808 100%);
+ color:#f8f1df;
+ font-family:Georgia,serif;
+}
+
+header{
+ background:linear-gradient(135deg,#080808,#21190d,#080808);
+ border-bottom:1px solid #d6b45b;
+ box-shadow:0 5px 25px rgba(214,180,91,.15);
+ padding:28px 20px;
+}
+
+.logo{
+ filter:drop-shadow(0 0 12px rgba(229,196,107,.35));
+}
+
+header h2{
+ text-shadow:0 0 15px rgba(229,196,107,.35);
+}
+
+.hero{
+ background:radial-gradient(ellipse at center,#4a3518 0%,#17120b 45%,#101010 80%);
+ padding:85px 18px 65px;
+}
+
+.hero h1{
+ color:#f5d982;
+ font-size:clamp(38px,9vw,64px);
+ letter-spacing:5px;
+ text-shadow:0 0 25px rgba(245,217,130,.35);
+}
+
+.hero h3{
+ color:#e5c46b;
+ letter-spacing:5px;
+}
+
+button{
+ background:linear-gradient(135deg,#f5d982,#b58a35);
+ color:#171008;
+ border:1px solid #f5d982;
+ border-radius:30px;
+ padding:13px 25px;
+ font-weight:bold;
+ letter-spacing:1px;
+ box-shadow:0 5px 20px rgba(197,163,74,.2);
+ cursor:pointer;
+}
+
+.section-title{
+ color:#e5c46b;
+ text-align:center;
+ letter-spacing:3px;
+ text-shadow:0 0 12px rgba(229,196,107,.2);
+}
+
+.card{
+ background:linear-gradient(145deg,#211b10,#101010);
+ border:1px solid rgba(197,163,74,.45);
+ border-radius:16px;
+ padding:22px;
+ box-shadow:0 8px 25px rgba(0,0,0,.35);
+ transition:transform .25s ease,box-shadow .25s ease;
+}
+
+.card h3{
+ color:#f0d17c;
+}
+
+.card p{
+ color:#d8cfbb;
+ line-height:1.7;
+}
+
+.card:active{
+ transform:scale(.98);
+}
+
+.search{
+ background:#17130c;
+ color:#fff2cf;
+ border:1px solid #c5a34a;
+ border-radius:25px;
+ padding:13px 18px;
+}
+
+.social-footer{
+ box-shadow:0 -5px 25px rgba(197,163,74,.08);
+}
+
+.social-links a{
+ background:linear-gradient(145deg,#292012,#090909);
+ box-shadow:0 0 20px rgba(229,196,107,.2);
+ transition:transform .25s ease,box-shadow .25s ease;
+}
+
+.social-links a:active{
+ transform:scale(.9);
+}
+</style>
+</body>
+</html>
+
